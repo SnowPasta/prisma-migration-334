@@ -1,0 +1,91 @@
+@host = http://localhost:3000/v1
+
+###
+GET {{host}}/bookings?page=1&limit=3
+
+###
+GET {{host}}/bookings?room=R301&date=2026-12-14
+
+###
+GET {{host}}/bookings/search?q=สมชาย
+
+###
+GET {{host}}/bookings/3
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R401",
+  "bookedBy": "ธนกฤต สายเดิม",
+  "date": "2026-12-18",
+  "startHour": 13,
+  "hours": 2
+}
+
+###
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{ "hours": 3 }
+
+###
+DELETE {{host}}/bookings/11
+
+###
+GET {{host}}/bookings/99
+
+###
+GET {{host}}/bookings/abc
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "ทดสอบ", "date": "2026-02-31", "startHour": 10, "hours": 2 }
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "ทดสอบ", "date": "18/12/2026", "startHour": 10, "hours": 2 }
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "ทดสอบ", "date": "2026-12-18", "startHour": 18, "hours": 3 }
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "room": "R999", "bookedBy": "ทดสอบ", "date": "2026-12-18", "startHour": 22, "hours": 2 }
+
+###
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{}
+
+###
+PATCH {{host}}/bookings/1
+Content-Type: application/json
+
+{ "id": 99 }
+
+###
+GET {{host}}/bookings?date=2026-13-01
+
+###
+GET {{host}}/bookings?room=R999
+
+###
+GET {{host}}/bookings/search?q=
+
+###
+POST {{host}}/bookings
+Content-Type: application/json
+
+{ "id": 1, "room": "R301", "bookedBy": "ทดสอบ", "date": "2026-12-18", "startHour": 10, "hours": 2 }

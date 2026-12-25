@@ -1,0 +1,1 @@
+UPDATE menus SET sku = CONCAT('MN-', LPAD(id, 4, '0')) WHERE sku IS NULL;

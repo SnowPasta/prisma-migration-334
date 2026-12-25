@@ -1,0 +1,138 @@
+@host = http://localhost:3000/v1
+
+###
+GET {{host}}/menus?page=1&limit=3
+
+###
+GET {{host}}/menus?shop=ร้านป้าแดง&maxPrice=50
+
+###
+GET {{host}}/menus?category=drink
+
+###
+GET {{host}}/menus/search?q=ลุงสม
+
+###
+GET {{host}}/menus/5
+
+###
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ส้มตำไทย",
+  "shop": "ร้านป้าแดง",
+  "category": "rice",
+  "price": 40,
+  "spicyLevel": 5
+}
+
+###
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{ "price": 50 }
+
+###
+DELETE {{host}}/menus/11
+
+###
+GET {{host}}/menus/99
+
+###
+GET {{host}}/menus/abc
+
+###
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "shop": "ร้านป้าแดง", "category": "rice", "price": 5, "spicyLevel": 1 }
+
+###
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "ทดสอบ", "shop": "ร้านป้าแดง", "category": "rice", "price": 40, "spicyLevel": 9 }
+
+###
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "ชาเผ็ด", "shop": "ร้านน้ำใจ", "category": "drink", "price": 30, "spicyLevel": 3 }
+
+###
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{ "category": "dessert", "spicyLevel": 2 }
+
+###
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{}
+
+###
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{ "id": 99 }
+
+###
+GET {{host}}/menus?maxPrice=abc
+
+###
+GET {{host}}/menus?maxPrice=-5
+
+###
+GET {{host}}/menus?category=snack
+
+###
+GET {{host}}/menus/search?q=
+
+###
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "id": 1, "name": "ทดสอบ", "shop": "ร้านป้าแดง", "category": "rice", "price": 40, "spicyLevel": 1 }
+
+@host = http://localhost:3000/v1
+
+### 200
+GET {{host}}/menus?page=1&limit=3
+
+### 200
+GET {{host}}/menus/search?q=ป้าแดง
+
+### 201
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "ข้าวซอยไก่", "sku": "MN-9001", "shop": "ร้านป้าแดง", "category": "noodle", "price": 60, "spicyLevel": 2 }
+
+### 409
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "เมนูซ้ำ", "sku": "MN-9001", "shop": "ร้านป้าแดง", "category": "rice", "price": 50, "spicyLevel": 0 }
+
+### 400
+POST {{host}}/menus
+Content-Type: application/json
+
+{ "name": "ชาเผ็ด", "sku": "MN-9002", "shop": "ร้านน้ำใจ", "category": "drink", "price": 25, "spicyLevel": 3 }
+
+### 400
+GET {{host}}/menus/abc
+
+### 404
+PATCH {{host}}/menus/99999
+Content-Type: application/json
+
+{ "price": 70 }
+
+### 200
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{ "price": 50 }

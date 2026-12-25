@@ -1,0 +1,106 @@
+@host = http://localhost:3000/v1
+
+###
+GET {{host}}/books?page=1&limit=3
+
+###
+GET {{host}}/books?category=programming
+
+###
+GET {{host}}/books/search?q=ฐานข้อมูล
+
+###
+GET {{host}}/books/3
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "วิศวกรรมซอฟต์แวร์",
+  "author": "สิรินทร์ ใจงาม",
+  "category": "programming",
+  "price": 440,
+  "year": 2567
+}
+
+###
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "price": 350 }
+
+###
+DELETE {{host}}/books/11
+
+###
+GET {{host}}/books/99
+
+###
+GET {{host}}/books/abc
+
+###
+GET {{host}}/books?page=0
+
+###
+GET {{host}}/books?limit=100
+
+###
+GET {{host}}/books?category=unknown
+
+###
+GET {{host}}/books/search?q=
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{ "author": "ผู้ทดสอบ", "category": "programming", "price": -10, "year": 2567 }
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{ "title": "", "author": "ผู้ทดสอบ", "category": "unknown_cat", "price": "แพงมาก", "year": -99 }
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{ "id": 1, "isVerified": true, "title": "หนังสือแทรกแซงรหัส", "author": "ผู้ทดสอบ", "category": "programming", "price": 300, "year": 2567 }
+
+###
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{}
+
+###
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "id": 99 }
+
+###
+POST {{host}}/books
+Content-Type: application/json
+
+{ "title": "ทดสอบ ISBN", "author": "ผู้ทดสอบ", "category": "programming", "price": 450, "year": 2569, "isbn": "9780000000001", "stock": 2 }
+
+### ยิงซ้ำด้วย ISBN เดิม
+POST {{host}}/books
+Content-Type: application/json
+
+{ "title": "ISBN ซ้ำ", "author": "ผู้ทดสอบ", "category": "programming", "price": 450, "year": 2569, "isbn": "9780000000001" }
+
+###
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "stock": 5 }
+
+###
+PATCH {{host}}/books/99999
+Content-Type: application/json
+
+{ "price": 460 }

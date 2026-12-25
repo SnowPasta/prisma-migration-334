@@ -1,0 +1,85 @@
+@host = http://localhost:3000/v1
+
+###
+GET {{host}}/equipments?page=1&limit=3
+
+###
+GET {{host}}/equipments?type=laptop&status=borrowed
+
+###
+GET {{host}}/equipments/search?q=canon
+
+###
+GET {{host}}/equipments/3
+
+###
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "เซ็นเซอร์แสง BH1750",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 30,
+  "year": 2568
+}
+
+###
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{ "status": "borrowed" }
+
+###
+DELETE {{host}}/equipments/11
+
+###
+GET {{host}}/equipments/99
+
+###
+GET {{host}}/equipments/abc
+
+###
+POST {{host}}/equipments
+Content-Type: application/json
+
+{ "type": "camera", "status": "available", "pricePerDay": -5, "year": 2565 }
+
+###
+POST {{host}}/equipments
+Content-Type: application/json
+
+{ "name": "กล้องทดสอบ", "type": "camera", "status": "available", "pricePerDay": "แพง", "year": 2565 }
+
+###
+POST {{host}}/equipments
+Content-Type: application/json
+
+{ "name": "กล้องทดสอบ", "type": "camera", "status": "repair", "pricePerDay": 100, "year": 2565 }
+
+###
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{}
+
+###
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{ "id": 99 }
+
+###
+GET {{host}}/equipments?type=tablet
+
+###
+GET {{host}}/equipments?page=0&limit=100
+
+###
+GET {{host}}/equipments/search?q=
+
+###
+POST {{host}}/equipments
+Content-Type: application/json
+
+{ "id": 1, "isVerified": true, "name": "ทดสอบ", "type": "sensor", "status": "available", "pricePerDay": 10, "year": 2568 }
